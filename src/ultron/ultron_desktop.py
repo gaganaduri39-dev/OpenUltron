@@ -179,8 +179,13 @@ def ensure_services() -> None:
     """Start OmniRoute and the Ultron server (hidden) unless already running."""
     global API, HUD, HUD_PORT
     out = open(HOME_DIR / "desktop-services.log", "ab")  # noqa: SIM115 -- lives as long as the children
-    if _uses_local_omniroute() and not _port_open(20128):
-        omni = Path(os.environ.get("APPDATA", "")) / "npm" / "omniroute.cmd"
+    omni = Path(os.environ.get("APPDATA", "")) / "npm" / "omniroute.cmd"
+    want_omni = _uses_local_omniroute()
+    if want_omni and not _port_open(20128) and not omni.exists():
+        # No key set up yet: answer from the local model instead of crashing.
+        log.warning("OmniRoute is not installed and no ULTRON_PROVIDER is set")
+        want_omni = False
+    elif want_omni and not _port_open(20128):
         log.info("Starting OmniRoute")
         _CHILDREN.append(
             subprocess.Popen(
@@ -237,7 +242,8 @@ def ensure_services() -> None:
             )
         )
     for _ in range(180):
-        if _port_open(20128) and _port_open(port):
+        # With ULTRON_PROVIDER (or no OmniRoute) nothing will listen on 20128.
+        if (not want_omni or _port_open(20128)) and _port_open(port):
             return
         time.sleep(1)
     log.warning("Services did not come up in time")

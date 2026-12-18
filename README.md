@@ -80,7 +80,9 @@ If you want AI that works for you and not for a subscription, **a ⭐ is how mor
 
 ## Quick start
 
-You need **Windows 10/11**, [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js 22+](https://nodejs.org) and a microphone.
+**The easy way (Windows 10/11):** on GitHub click **Code → Download ZIP**, unzip it, and double-click **`Install Ultron.cmd`**. It installs everything Ultron needs (uv, Node.js, Python packages, the HUD), asks for a free [NVIDIA key](https://build.nvidia.com), puts an **Ultron** shortcut on your desktop and starts it. The first run downloads a few GB, so give it 10–20 minutes. After that, open Ultron from the desktop shortcut.
+
+**The manual way:** you need **Windows 10/11**, [uv](https://docs.astral.sh/uv/getting-started/installation/), [Node.js 22+](https://nodejs.org) and a microphone.
 
 ```bash
 git clone https://github.com/codeWithNitish01/OpenUltron.git
